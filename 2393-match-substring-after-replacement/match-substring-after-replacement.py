@@ -13,10 +13,15 @@ class Solution:
 
         for i in range(n - m + 1):
             diff = 0
+            addToSubstring = True
             for j in range(m):
                 if s[i + j] != sub[j]:
+                    if mappingMatrix[ord(sub[j])][ord(s[i + j])] == False:
+                        addToSubstring = False
+                        break
                     diff+=1
-            substrings.append([diff, i])
+            if addToSubstring:
+                substrings.append([diff, i])
 
         substrings.sort()
 
