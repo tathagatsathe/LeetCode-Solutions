@@ -21,19 +21,8 @@ class Solution:
                         break
                     diff+=1
             if addToSubstring:
-                substrings.append([diff, i])
+                return True
 
-        substrings.sort()
-
-        for diff, sub_idx in substrings:
-            for i in range(m):
-                if sub[i] != s[sub_idx+i]:
-                    if mappingMatrix[ord(sub[i])][ord(s[sub_idx+i])] == False:
-                        break
-                    diff-=1
-                if diff == 0:
-                    return True
-        
         return False
         
 
