@@ -6,41 +6,42 @@
 class Solution:
     def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:
         
+        num1 = num2 = 0
+
+        head = l1
         carry = 0
-
-        head = ListNode(1)
-        currNode = head
-
-        while l1!=None and l2!=None:
-            sum_ = l1.val + l2.val + carry
-            carry = 1 if sum_ >=10 else 0
-            last_digit = sum_% 10
-            currNode.next = ListNode(last_digit)
-            currNode = currNode.next
+        last_l1 = l1
+        while l1 and l2:
+            sum_ = (l1.val + l2.val + carry)
+            carry = 1 if sum_ > 9 else 0
+            rem = sum_ % 10
+            l1.val = rem
+            last_l1 = l1
             l1 = l1.next
             l2 = l2.next
 
-        remainingList = None
+        while l1:
+            sum_ = (l1.val + carry)
+            carry = 1 if sum_ > 9 else 0
+            rem = sum_ % 10
+            l1.val = rem
+            last_l1 = l1
+            l1 = l1.next
 
-        if l1!=None:
-            remainingList = l1
-        elif l2!=None:
-            remainingList = l2
+        while l2:
+            sum_ = (l2.val + carry)
+            carry = 1 if sum_ > 9 else 0
+            rem = sum_ % 10
+            node = ListNode(rem)
+            last_l1.next = node
+            last_l1 = last_l1.next
+            l2 = l2.next
 
-        while remainingList!=None:
-            sum_ = remainingList.val + carry
-            carry = 1 if sum_ >=10 else 0
-            last_digit = sum_% 10
-            currNode.next = ListNode(last_digit)
-            currNode = currNode.next
-            remainingList = remainingList.next
+        if carry:
+            node = ListNode(carry)
+            last_l1.next = node
+            last_l1 = last_l1.next
 
-        if carry!=0:
-            currNode.next = ListNode(carry)
-
-        return head.next
-
+        return head
         
-
-
-
+        
